@@ -1,0 +1,52 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: data-processing-service
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:${RABBITMQ_USER:guest}}
+    password: ${SPRING_RABBITMQ_PASSWORD:${RABBITMQ_PASS:guest}}
+    listener:
+      simple:
+        prefetch: ${SPRING_RABBITMQ_PREFETCH:5}
+        retry:
+          enabled: true
+          max-attempts: 5
+          initial-interval: 2s
+          multiplier: 2.0
+          max-interval: 30s
+        default-requeue-rejected: false
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+app:
+  rabbit:
+    queue: ${APP_RABBIT_QUEUE:file.processing}
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  bucket: ${MINIO_BUCKET:uploads}
+  access-key: ${MINIO_ACCESS_KEY:minio}
+  secret-key: ${MINIO_SECRET_KEY:minio123}
+  connect-timeout-ms: ${MINIO_CONNECT_TIMEOUT_MS:5000}
+  read-timeout-ms: ${MINIO_READ_TIMEOUT_MS:30000}
+  write-timeout-ms: ${MINIO_WRITE_TIMEOUT_MS:30000}
+
+file-service:
+  base-url: ${FILE_SERVICE_BASE_URL:http://localhost:8081}
+
+processing:
+  http:
+    connect-timeout-ms: ${PROCESSING_HTTP_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${PROCESSING_HTTP_READ_TIMEOUT_MS:15000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
